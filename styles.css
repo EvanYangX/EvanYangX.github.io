@@ -57,8 +57,7 @@ button { font: inherit; }
 .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: center 24%; filter: saturate(.82); }
 .profile-copy { padding-top: 2px; }
 .eyebrow { margin: 0 0 9px; color: var(--faint); font-size: .76rem; }
-.profile h1 { display: flex; flex-wrap: wrap; gap: 7px 15px; align-items: baseline; margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; line-height: 1.12; letter-spacing: -.055em; }
-.profile h1 span:last-child { color: var(--faint); font-size: .48em; font-weight: 500; letter-spacing: -.025em; }
+.profile h1 { margin: 0; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; line-height: 1.12; letter-spacing: -.055em; }
 .role { margin: 12px 0 0; color: var(--muted); font-size: .94rem; line-height: 1.55; }
 .profile-links { display: flex; gap: 18px; margin-top: 19px; font-size: .79rem; font-weight: 500; }
 .profile-links a { color: var(--link); }
@@ -119,9 +118,7 @@ footer { display: flex; justify-content: space-between; gap: 24px; width: min(10
   .resume { padding-top: 64px; }
   .profile { grid-template-columns: 82px 1fr; gap: 20px; padding-bottom: 58px; }
   .avatar { width: 82px; height: 82px; }
-  .profile h1 { display: block; font-size: 2rem; }
-  .profile h1 span { display: block; }
-  .profile h1 span:last-child { margin-top: 5px; font-size: .5em; }
+  .profile h1 { font-size: 2rem; }
   .role { font-size: .82rem; }
   .intro { grid-template-columns: 1fr; gap: 16px; padding-bottom: 66px; }
   .section-label { margin: 0; }

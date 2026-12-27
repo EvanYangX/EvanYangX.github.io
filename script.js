@@ -2,8 +2,8 @@ const translations = {
   zh: {
     pageTitle: "Evan — 算法工程师",
     pageDescription: "Evan，蚂蚁集团算法工程师。研发基于 Megatron-LM 的多模态大模型训练引擎，设计高性能 GPU 算子与分布式通信方案。",
-    navExperience: "经历", navWork: "研究方向", navAbout: "关于", hello: "你好，我是", namePrimary: "Evan", nameSecondary: "",
-    role: "算法工程师", introLabel: "简介",
+    navExperience: "经历", navWork: "研究方向", navAbout: "关于", hello: "你好，我是",
+    role: "算法工程师 · AI Infrastructure", introLabel: "简介",
     introText: "我在蚂蚁集团研发大模型训练基础设施。从单张 GPU 上的算子到整个集群的协作，我关注如何用更少的显存、更短的时间完成每一步训练。",
     experienceTitle: "工作经历", antDate: "2026.07 — 至今", antGroup: "蚂蚁集团", location: "中国 · 杭州",
     antRole: "算法工程师", antDescription: "我主要优化基于 Megatron-LM 的多模态大模型训练引擎。工作中，我为不同模型设计 GPU 算子和跨卡通信方案，同时适配开源库、调整混合并行策略，提升训练吞吐量，降低单卡峰值显存占用。",
@@ -26,8 +26,8 @@ const translations = {
   en: {
     pageTitle: "Evan — Algorithm Engineer",
     pageDescription: "Evan is an algorithm engineer at Ant Group building Megatron-LM training systems, custom GPU kernels, and communication schemes for multimodal language models.",
-    navExperience: "Experience", navWork: "Research", navAbout: "About", hello: "Hello, I’m", namePrimary: "Evan", nameSecondary: "",
-    role: "Algorithm Engineer", introLabel: "Intro",
+    navExperience: "Experience", navWork: "Research", navAbout: "About", hello: "Hello, I’m",
+    role: "Algorithm Engineer · AI Infrastructure", introLabel: "Intro",
     introText: "I build infrastructure for training large language models at Ant Group. Whether I’m optimizing a single GPU kernel or coordinating work across a cluster, I’m looking for ways to make each training step faster and use less memory.",
     experienceTitle: "Work Experience", antDate: "Jul 2026 — Present", antGroup: "Ant Group", location: "Hangzhou, China",
     antRole: "Algorithm Engineer", antDescription: "I optimize a Megatron-LM-based engine for training multimodal large language models. I design custom GPU operators and communication schemes, adapt open-source libraries, and tune hybrid parallelism to increase throughput and reduce peak memory use per GPU.",
@@ -61,6 +61,7 @@ function setLanguage(language) {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = copy[element.dataset.i18n];
   });
+  document.querySelector(".home-link").setAttribute("aria-label", language === "zh" ? "Evan，首页" : "Evan, home");
   document.querySelector(".avatar").alt = language === "zh" ? "Evan 的头像" : "Portrait of Evan";
   languageLabel.textContent = language === "zh" ? "EN" : "中";
   toggle.dataset.language = language;
