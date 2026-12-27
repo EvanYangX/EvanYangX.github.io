@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Evan — Algorithm Engineer at Ant Group, building multimodal LLM training engines." />
+    <meta name="description" content="Evan, Algorithm Engineer at Ant Group, working on Megatron-LM training throughput and GPU memory efficiency for multimodal large language models." />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Evan — Algorithm Engineer" />
-    <meta property="og:description" content="Building multimodal LLM training engines and ultra-scale training clusters at Ant Group." />
+    <meta property="og:description" content="Optimizing Megatron-LM for higher training throughput and lower GPU memory use at Ant Group." />
     <meta property="og:url" content="https://evanyangx.github.io/" />
     <meta property="og:image" content="https://evanyangx.github.io/assets/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Evan — Algorithm Engineer" />
-    <meta name="twitter:description" content="Building multimodal LLM training engines and ultra-scale training clusters at Ant Group." />
+    <meta name="twitter:description" content="Optimizing Megatron-LM for higher training throughput and lower GPU memory use at Ant Group." />
     <meta name="twitter:image" content="https://evanyangx.github.io/assets/og.png" />
     <title>Evan — Algorithm Engineer</title>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -24,7 +24,7 @@
       <a class="home-link" href="#top" aria-label="Evan, home">E.</a>
       <nav aria-label="Page navigation">
         <a href="#experience" data-i18n="navExperience">经历</a>
-        <a href="#work" data-i18n="navWork">项目</a>
+        <a href="#work" data-i18n="navWork">优化方向</a>
         <a href="#about" data-i18n="navAbout">关于</a>
       </nav>
       <button class="language-button" type="button" aria-label="Switch to English" data-language="zh">
@@ -47,9 +47,7 @@
 
       <section class="intro" aria-labelledby="intro-title">
         <h2 id="intro-title" class="section-label" data-i18n="introLabel">简介</h2>
-        <p class="intro-statement" data-i18n="introText">
-          我是一名算法工程师，热衷于构建事物并探究其运作原理。我的兴趣涵盖大模型训练及其底层原理，也对大模型算法本身有浓厚兴趣。
-        </p>
+        <p class="intro-statement" data-i18n="introText">我在蚂蚁集团研发多模态大模型训练引擎，主要工作是提升 Megatron-LM 的训练吞吐量、降低单卡显存占用，让同样的 GPU 资源能支持更大规模的训练。</p>
       </section>
 
       <section id="experience" class="resume-section" aria-labelledby="experience-title">
@@ -64,10 +62,28 @@
                 <span data-i18n="location">中国 · 杭州</span>
               </div>
               <p class="entry-role" data-i18n="antRole">算法工程师</p>
-              <p data-i18n="antDescription">从事多模态大语言模型训练引擎研发，研究超大规模训练集群的稳定性与 MFU 提升，以及跨集群、低精度、容错和弹性训练。</p>
+              <p data-i18n="antDescription">在训练引擎中接入 FlashAttention 和 DeepEP，优化注意力计算与专家并行通信。结合算子融合和并行策略调整，减少显存读写和 GPU 等待时间。</p>
             </div>
           </div>
         </article>
+      </section>
+
+      <section id="work" class="resume-section" aria-labelledby="work-title">
+        <h2 id="work-title" class="section-title" data-i18n="focusTitle">训练引擎优化</h2>
+        <div class="entry-list">
+          <article class="focus-item">
+            <h3 data-i18n="memoryTitle">算子与显存</h3>
+            <p data-i18n="memoryText">使用 FlashAttention 分块计算注意力，避免在显存中保存完整的注意力矩阵。将相邻算子融合，减少中间张量的读写。</p>
+          </article>
+          <article class="focus-item">
+            <h3 data-i18n="communicationTitle">通信与计算重叠</h3>
+            <p data-i18n="communicationText">在混合专家模型（MoE）训练中，用 DeepEP 将 token 分发给各个专家，再合并专家输出。数据传输期间，GPU 可以执行不依赖这批数据的计算，缩短每一步的等待时间。</p>
+          </article>
+          <article class="focus-item">
+            <h3 data-i18n="parallelTitle">并行策略</h3>
+            <p data-i18n="parallelText">把模型拆分到更多 GPU 上可以降低单卡显存占用，也可能增加通信开销。我会根据模型结构和集群规模调整并行策略，权衡显存开销与端到端训练吞吐量。</p>
+          </article>
+        </div>
       </section>
 
       <section class="resume-section" aria-labelledby="education-title">
@@ -100,25 +116,14 @@
         </div>
       </section>
 
-      <section id="work" class="resume-section" aria-labelledby="work-title">
-        <h2 id="work-title" class="section-title" data-i18n="selectedWorkTitle">精选项目</h2>
-        <div class="work-placeholder">
-          <span class="placeholder-index">01</span>
-          <div>
-            <h3 data-i18n="workPlaceholderTitle">正在整理中</h3>
-            <p data-i18n="workPlaceholderText">值得分享的工作与个人项目会陆续出现在这里。</p>
-          </div>
-        </div>
-      </section>
-
       <section id="about" class="resume-section" aria-labelledby="about-title">
         <h2 id="about-title" class="section-title" data-i18n="aboutTitle">关于</h2>
         <div class="about-copy">
-          <p data-i18n="aboutText">
-            我是 Evan，一名关注系统效率与工程质量的基础设施工程师。目前的兴趣集中在训练系统、分布式计算与大模型工程。
-          </p>
+          <p data-i18n="aboutText">我对大模型算法和系统实现都感兴趣。看到一个更快的算子时，我总想弄清楚它能为一次完整的训练迭代节省多少时间，以及哪些环节限制了加速效果。</p>
           <div class="interests" aria-label="Areas of interest">
-            <span>Training Systems</span><span>Distributed Computing</span><span>LLM Engineering</span>
+            <span data-i18n="interestSystems">训练系统</span>
+            <span data-i18n="interestDistributed">分布式计算</span>
+            <span data-i18n="interestAlgorithms">大模型算法</span>
           </div>
         </div>
       </section>

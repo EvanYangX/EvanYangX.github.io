@@ -5,7 +5,6 @@
   --muted: #707070;
   --faint: #a3a3a3;
   --line: #e8e8e8;
-  --surface: #f7f7f5;
   --link: #2357d9;
   color: var(--ink);
   background: #fff;
@@ -98,18 +97,9 @@ button { font: inherit; }
 .entry-content p { margin: 10px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.7; }
 .entry-content .entry-role { margin-top: 6px; color: var(--ink); font-size: .8rem; font-weight: 500; }
 
-.work-placeholder {
-  display: grid;
-  grid-template-columns: 62px 1fr;
-  gap: 24px;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-}
-.placeholder-index { color: var(--faint); font-size: .72rem; }
-.work-placeholder h3 { margin: 0 0 8px; font-size: .92rem; font-weight: 600; }
-.work-placeholder p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.65; }
+.focus-item { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 26px; align-items: baseline; }
+.focus-item h3 { margin: 0; font-size: .88rem; font-weight: 600; line-height: 1.5; }
+.focus-item p { margin: 0; color: #454545; font-size: .9rem; line-height: 1.8; }
 
 .about-copy { padding-left: 164px; }
 .about-copy > p { margin: 0; color: #343434; font-size: 1rem; line-height: 1.9; }
@@ -143,7 +133,7 @@ footer { display: flex; justify-content: space-between; gap: 24px; width: min(10
   .entry-content--with-logo { grid-template-columns: 86px minmax(0, 1fr); gap: 13px; }
   .entry-logo { width: 86px; height: 36px; }
   .about-copy { padding-left: 0; }
-  .work-placeholder { grid-template-columns: 38px 1fr; padding: 22px; }
+  .focus-item { grid-template-columns: 1fr; gap: 9px; }
   .contact { padding-bottom: 76px; }
 }
 
